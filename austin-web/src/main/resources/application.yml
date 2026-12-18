@@ -1,0 +1,38 @@
+server:
+  address: ${RSS_BIND_ADDRESS:127.0.0.1}
+  port: ${RSS_HTTP_PORT:8080}
+spring:
+  application:
+    name: rss-austin
+  datasource:
+    url: "${RSS_DB_URL:jdbc:h2:file:./local/rssaustin;MODE=MySQL;DATABASE_TO_LOWER=TRUE}"
+    username: "${RSS_DB_USER:sa}"
+    password: "${RSS_DB_PASSWORD:}"
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+xxl:
+  job:
+    enabled: ${XXL_JOB_ENABLED:false}
+    admin:
+      addresses: "${XXL_ADMIN_ADDRESSES:}"
+      username: "${XXL_ADMIN_USERNAME:}"
+      password: "${XXL_ADMIN_PASSWORD:}"
+      group-id: ${XXL_ADMIN_GROUP_ID:1}
+    accessToken: "${XXL_ACCESS_TOKEN:}"
+    executor:
+      appname: "${XXL_EXECUTOR_APPNAME:rss-austin}"
+      address: "${XXL_EXECUTOR_ADDRESS:}"
+      ip: "${XXL_EXECUTOR_IP:}"
+      port: ${XXL_EXECUTOR_PORT:9999}
+      logpath: "${XXL_EXECUTOR_LOGPATH:./local/xxl-job}"
+      logretentiondays: ${XXL_EXECUTOR_LOGRETENTIONDAYS:30}
+rss:
+  ingest:
+    enabled: false
+    sources: []

@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test'
+export default defineConfig({testDir:'./tests',testMatch:['**/same-origin.spec.ts','**/rss-live.spec.ts','**/subscriptions-live.spec.ts','**/recovery-live.spec.ts'],workers:1,reporter:'list',timeout:30000,use:{viewport:{width:1440,height:1000},headless:true,locale:'zh-CN',launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}}})

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>RSS-Austin 本机验收源</title><link>https://example.test/</link><description>合成测试数据</description>
+<item><guid isPermaLink="false">sample:issue-001</guid><title>Java 发布周报（测试）</title><description>本机 RSS 验收条目，不会向外部发送。</description></item>
+</channel></rss>

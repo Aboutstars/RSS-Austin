@@ -1,0 +1,1 @@
+{"deployments":[{"id":"mail-fixture","label":"邮件 · 本地夹具","channel":"EMAIL","mode":"fixture","targetAliases":[]},{"id":"feishu-fixture","label":"飞书 · 本地夹具","channel":"FEISHU","mode":"fixture","targetAliases":["demo-reading","demo-release"]}]}

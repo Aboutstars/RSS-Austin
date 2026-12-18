@@ -1,0 +1,1 @@
+`01-upstream.sql` 是 [XXL-JOB 2.4.1 官方初始化 SQL](https://github.com/xuxueli/xxl-job/blob/2.4.1/doc/db/tables_xxl_job.sql)，保留原始 SQL 内容（仅整理末尾空行），许可证见同目录 LICENSE。后续初始化脚本移除上游示例任务，初始化时跳过上游默认账户写入，并用本机环境变量创建管理账户。它和应用的业务 schema.sql 使用不同数据库。

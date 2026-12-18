@@ -1,0 +1,426 @@
+RSS-Austin/
+├── austin-common/
+│   ├── src/
+│   │   ├── main/
+│   │   │   └── java/
+│   │   │       └── com/
+│   │   │           └── rssaustin/
+│   │   │               └── common/
+│   │   │                   ├── codec/
+│   │   │                   │   └── PushMessageJsonCodec.java
+│   │   │                   ├── enums/
+│   │   │                   │   ├── ChannelType.java
+│   │   │                   │   └── MessageType.java
+│   │   │                   └── model/
+│   │   │                       └── PushMessage.java
+│   │   └── test/
+│   │       ├── java/
+│   │       │   └── com/
+│   │       │       └── rssaustin/
+│   │       │           └── common/
+│   │       │               └── contract/
+│   │       │                   └── PushMessageContractTests.java
+│   │       └── resources/
+│   │           └── contract/
+│   │               └── v1/
+│   │                   ├── email-realtime.json
+│   │                   └── email-summary.json
+│   └── pom.xml
+├── austin-cron/
+│   ├── src/
+│   │   ├── main/
+│   │   │   └── java/
+│   │   │       └── com/
+│   │   │           └── rssaustin/
+│   │   │               └── push/
+│   │   │                   └── cron/
+│   │   │                       ├── config/
+│   │   │                       │   ├── XxlJobConfig.java
+│   │   │                       │   └── XxlJobProperties.java
+│   │   │                       ├── job/
+│   │   │                       │   ├── FeedIngestJob.java
+│   │   │                       │   ├── RssDistributionJob.java
+│   │   │                       │   └── TemplateJobHandler.java
+│   │   │                       └── service/
+│   │   │                           ├── impl/
+│   │   │                           │   ├── AdminConsoleClient.java
+│   │   │                           │   └── XxlJobAdminService.java
+│   │   │                           ├── FeedRefresh.java
+│   │   │                           ├── JobAdminException.java
+│   │   │                           ├── JobAdminService.java
+│   │   │                           ├── JobSnapshot.java
+│   │   │                           ├── RssDistributionTasks.java
+│   │   │                           └── TemplateDispatchService.java
+│   │   └── test/
+│   │       └── java/
+│   │           └── com/
+│   │               └── rssaustin/
+│   │                   └── push/
+│   │                       └── cron/
+│   │                           ├── service/
+│   │                           │   └── impl/
+│   │                           │       └── XxlAdminLiveIT.java
+│   │                           ├── AdminConsoleContractTest.java
+│   │                           └── ExecutorContractTest.java
+│   └── pom.xml
+├── austin-handler/
+│   ├── src/
+│   │   └── main/
+│   │       └── java/
+│   │           └── com/
+│   │               └── rssaustin/
+│   │                   └── push/
+│   │                       ├── consumer/
+│   │                       │   ├── ConsumerPools.java
+│   │                       │   ├── ConsumerRoute.java
+│   │                       │   ├── LocalListenerFactory.java
+│   │                       │   ├── LocalMockWorkers.java
+│   │                       │   ├── MockRuntimeConfiguration.java
+│   │                       │   ├── PartitionConsumer.java
+│   │                       │   ├── QqSmtpRuntime.java
+│   │                       │   └── RecordListener.java
+│   │                       ├── feishu/
+│   │                       │   └── FeishuConfiguration.java
+│   │                       ├── handler/
+│   │                       │   ├── HandlerChain.java
+│   │                       │   ├── HandlerContext.java
+│   │                       │   ├── HandlerNode.java
+│   │                       │   ├── HandlerResult.java
+│   │                       │   └── MessageDispatcher.java
+│   │                       ├── mail/
+│   │                       │   ├── ChannelRouter.java
+│   │                       │   ├── ChannelStrategy.java
+│   │                       │   ├── EmailStrategy.java
+│   │                       │   ├── LocalMailConfiguration.java
+│   │                       │   ├── LocalMockTransport.java
+│   │                       │   ├── MailTransport.java
+│   │                       │   ├── QqSmtpConfiguration.java
+│   │                       │   └── QqSmtpTransport.java
+│   │                       ├── rule/
+│   │                       │   ├── ContentWindowRule.java
+│   │                       │   ├── DeliveryConfiguration.java
+│   │                       │   ├── IdempotentDelivery.java
+│   │                       │   └── LocalDeliveryConfiguration.java
+│   │                       └── trace/
+│   │                           └── TraceConfiguration.java
+│   └── pom.xml
+├── austin-service-api/
+│   ├── src/
+│   │   └── main/
+│   │       └── java/
+│   │           └── com/
+│   │               └── rssaustin/
+│   │                   ├── push/
+│   │                   │   ├── feishu/
+│   │                   │   │   └── FeishuMessage.java
+│   │                   │   └── trace/
+│   │                   │       ├── TraceAttempt.java
+│   │                   │       ├── TraceEvent.java
+│   │                   │       └── TraceSink.java
+│   │                   └── send/
+│   │                       ├── application/
+│   │                       │   └── SendOutcome.java
+│   │                       ├── publish/
+│   │                       │   ├── MessagePublisher.java
+│   │                       │   ├── PublishRejectedException.java
+│   │                       │   └── PublishResult.java
+│   │                       └── web/
+│   │                           ├── InvalidSendRequestException.java
+│   │                           ├── SendRequest.java
+│   │                           └── SendResponse.java
+│   └── pom.xml
+├── austin-service-api-impl/
+│   ├── src/
+│   │   └── main/
+│   │       └── java/
+│   │           └── com/
+│   │               └── rssaustin/
+│   │                   ├── push/
+│   │                   │   ├── feishu/
+│   │                   │   │   └── FeishuSendService.java
+│   │                   │   └── kafka/
+│   │                   │       ├── KafkaMessagePublisher.java
+│   │                   │       └── KafkaPublisherConfiguration.java
+│   │                   └── send/
+│   │                       ├── application/
+│   │                       │   └── SendApplicationService.java
+│   │                       └── web/
+│   │                           └── SendRequestParser.java
+│   └── pom.xml
+├── austin-support/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/
+│   │   │   │       └── rssaustin/
+│   │   │   │           └── push/
+│   │   │   │               ├── consumer/
+│   │   │   │               │   └── SmtpDeployment.java
+│   │   │   │               ├── feed/
+│   │   │   │               │   ├── FeedReader.java
+│   │   │   │               │   ├── FeedXml.java
+│   │   │   │               │   └── HttpFeedReader.java
+│   │   │   │               ├── feishu/
+│   │   │   │               │   └── FeishuWebhook.java
+│   │   │   │               ├── mail/
+│   │   │   │               │   └── SmtpDispatchGate.java
+│   │   │   │               ├── rule/
+│   │   │   │               │   ├── BusinessDay.java
+│   │   │   │               │   ├── ContentKey.java
+│   │   │   │               │   ├── DeliveryAttempt.java
+│   │   │   │               │   ├── DeliveryStore.java
+│   │   │   │               │   └── RedisContentWindow.java
+│   │   │   │               └── trace/
+│   │   │   │                   ├── KafkaTracePublisher.java
+│   │   │   │                   ├── TraceProjector.java
+│   │   │   │                   └── TraceTimeline.java
+│   │   │   └── resources/
+│   │   │       ├── rule/
+│   │   │       │   ├── content-window.lua
+│   │   │       │   └── finish-delivery.lua
+│   │   │       └── trace/
+│   │   │           └── trace-timeline.lua
+│   │   └── test/
+│   │       └── java/
+│   │           └── com/
+│   │               └── rssaustin/
+│   │                   └── push/
+│   │                       └── feed/
+│   │                           └── HttpFeedReaderTest.java
+│   └── pom.xml
+├── austin-web/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/
+│   │   │   │       └── rssaustin/
+│   │   │   │           ├── autoconfigure/
+│   │   │   │           │   └── SendAutoConfiguration.java
+│   │   │   │           ├── push/
+│   │   │   │           │   ├── feishu/
+│   │   │   │           │   │   └── FeishuSendController.java
+│   │   │   │           │   ├── ingest/
+│   │   │   │           │   │   ├── config/
+│   │   │   │           │   │   │   ├── FeedConfig.java
+│   │   │   │           │   │   │   └── FeedSettings.java
+│   │   │   │           │   │   ├── controller/
+│   │   │   │           │   │   │   └── FeedController.java
+│   │   │   │           │   │   ├── dao/
+│   │   │   │           │   │   │   └── FeedStore.java
+│   │   │   │           │   │   └── service/
+│   │   │   │           │   │       └── FeedIngestion.java
+│   │   │   │           │   ├── management/
+│   │   │   │           │   │   ├── config/
+│   │   │   │           │   │   │   ├── ManagementConfiguration.java
+│   │   │   │           │   │   │   └── ManagementLocalGuard.java
+│   │   │   │           │   │   ├── controller/
+│   │   │   │           │   │   │   ├── ManagementController.java
+│   │   │   │           │   │   │   ├── ManagementErrors.java
+│   │   │   │           │   │   │   ├── MockRuntimeStatusController.java
+│   │   │   │           │   │   │   └── RecoveryController.java
+│   │   │   │           │   │   ├── dao/
+│   │   │   │           │   │   │   ├── ManagementStore.java
+│   │   │   │           │   │   │   └── RunLedger.java
+│   │   │   │           │   │   ├── dto/
+│   │   │   │           │   │   │   ├── ManagementInput.java
+│   │   │   │           │   │   │   └── ManagementOutput.java
+│   │   │   │           │   │   ├── entity/
+│   │   │   │           │   │   │   ├── Account.java
+│   │   │   │           │   │   │   └── Template.java
+│   │   │   │           │   │   ├── mapper/
+│   │   │   │           │   │   │   └── DeliveryMapper.java
+│   │   │   │           │   │   ├── service/
+│   │   │   │           │   │   │   ├── impl/
+│   │   │   │           │   │   │   │   ├── ChannelEvidence.java
+│   │   │   │           │   │   │   │   ├── ChannelSubmission.java
+│   │   │   │           │   │   │   │   └── SqlManagementService.java
+│   │   │   │           │   │   │   ├── ManagementError.java
+│   │   │   │           │   │   │   └── ManagementService.java
+│   │   │   │           │   │   └── util/
+│   │   │   │           │   │       ├── AudienceCsv.java
+│   │   │   │           │   │       └── TemplateText.java
+│   │   │   │           │   ├── rssdelivery/
+│   │   │   │           │   │   ├── RssDelivery.java
+│   │   │   │           │   │   ├── RssDeliveryStore.java
+│   │   │   │           │   │   ├── RssDistribution.java
+│   │   │   │           │   │   ├── RssRules.java
+│   │   │   │           │   │   ├── RssSubscription.java
+│   │   │   │           │   │   ├── RssSubscriptionController.java
+│   │   │   │           │   │   └── SubscriptionForm.java
+│   │   │   │           │   ├── trace/
+│   │   │   │           │   │   └── TraceQueryController.java
+│   │   │   │           │   └── RssPushApplication.java
+│   │   │   │           └── send/
+│   │   │   │               └── web/
+│   │   │   │                   └── SendController.java
+│   │   │   └── resources/
+│   │   │       ├── com/
+│   │   │       │   └── rssaustin/
+│   │   │       │       └── push/
+│   │   │       │           └── management/
+│   │   │       │               └── mapper/
+│   │   │       │                   └── DeliveryMapper.xml
+│   │   │       ├── META-INF/
+│   │   │       │   └── spring/
+│   │   │       │       └── org.springframework.boot.autoconfigure.AutoConfiguration.imports
+│   │   │       ├── application-local-kafka.properties
+│   │   │       └── application.yml
+│   │   └── test/
+│   │       └── java/
+│   │           └── com/
+│   │               └── rssaustin/
+│   │                   ├── push/
+│   │                   │   ├── consumer/
+│   │                   │   │   ├── BenchmarkCapture.java
+│   │                   │   │   ├── BenchmarkLoad.java
+│   │                   │   │   ├── ConsumerPoolsIT.java
+│   │                   │   │   ├── ConsumerPoolsTests.java
+│   │                   │   │   ├── DeliveryReplayIT.java
+│   │                   │   │   ├── FeishuWebhookIT.java
+│   │                   │   │   ├── GroupProbe.java
+│   │                   │   │   ├── IsolationBenchmarkIT.java
+│   │                   │   │   ├── KafkaConsumptionIT.java
+│   │                   │   │   ├── ListenerRun.java
+│   │                   │   │   ├── LocalDemoIT.java
+│   │                   │   │   ├── MailDeliveryIT.java
+│   │                   │   │   ├── MockRuntimeConfigurationTests.java
+│   │                   │   │   ├── OfflineBrowser.java
+│   │                   │   │   ├── PartitionConsumerTests.java
+│   │                   │   │   ├── QqSmtpDeliveryIT.java
+│   │                   │   │   ├── SmtpProtocolPeer.java
+│   │                   │   │   ├── TemporaryKafka.java
+│   │                   │   │   └── TraceTimelineIT.java
+│   │                   │   ├── feishu/
+│   │                   │   │   └── FeishuWebhookTests.java
+│   │                   │   ├── handler/
+│   │                   │   │   ├── HandlerChainTests.java
+│   │                   │   │   └── HandlerContractTests.java
+│   │                   │   ├── ingest/
+│   │                   │   │   └── FeedIngestionTests.java
+│   │                   │   ├── kafka/
+│   │                   │   │   ├── KafkaMessagePublisherTests.java
+│   │                   │   │   ├── KafkaPublishIT.java
+│   │                   │   │   ├── KafkaReadback.java
+│   │                   │   │   └── Replay.ps1
+│   │                   │   ├── mail/
+│   │                   │   │   ├── ChannelRouterTests.java
+│   │                   │   │   ├── LocalMailTests.java
+│   │                   │   │   ├── QqSmtpTransportTests.java
+│   │                   │   │   └── SmtpDispatchGateTests.java
+│   │                   │   ├── management/
+│   │                   │   │   ├── service/
+│   │                   │   │   │   └── impl/
+│   │                   │   │   │       └── ChannelEvidenceTests.java
+│   │                   │   │   └── ManagementHttpTests.java
+│   │                   │   ├── rssdelivery/
+│   │                   │   │   └── RssDistributionTests.java
+│   │                   │   ├── rule/
+│   │                   │   │   ├── BusinessDayTests.java
+│   │                   │   │   ├── ContentKeyTests.java
+│   │                   │   │   ├── ContentWindowIT.java
+│   │                   │   │   ├── ContentWindowRuleTests.java
+│   │                   │   │   ├── DailyWindowIT.java
+│   │                   │   │   ├── DeliveryStoreIT.java
+│   │                   │   │   ├── IdempotentDeliveryTests.java
+│   │                   │   │   └── TemporaryRedis.java
+│   │                   │   ├── trace/
+│   │                   │   │   └── TraceTests.java
+│   │                   │   └── RssPushApplicationTests.java
+│   │                   └── send/
+│   │                       ├── support/
+│   │                       │   ├── ControlledMessagePublisher.java
+│   │                       │   └── SendTestConfiguration.java
+│   │                       ├── SendApplicationServiceTests.java
+│   │                       ├── SendEndpointConditionTests.java
+│   │                       ├── SendHttpTests.java
+│   │                       └── SendRequestParserTests.java
+│   └── pom.xml
+├── docs/
+│   ├── ch14/
+│   │   ├── Invoke-Demo.ps1
+│   │   └── runbook.md
+│   ├── ch15/
+│   │   ├── Invoke-Benchmark.ps1
+│   │   ├── Measure-Benchmark.ps1
+│   │   └── README.md
+│   ├── feishu-webhook/
+│   │   └── runbook.md
+│   ├── full-demo/
+│   │   ├── fixture.xml
+│   │   ├── live-acceptance.md
+│   │   ├── mock-recovery.md
+│   │   └── runbook.md
+│   ├── management/
+│   │   └── recovery.md
+│   ├── qq-smtp/
+│   │   └── runbook.md
+│   ├── rss-delivery/
+│   │   └── runbook.md
+│   ├── rss-ingest/
+│   │   └── runbook.md
+│   └── 完整目录树.txt
+├── frontend/
+│   ├── public/
+│   │   └── deployments.json
+│   ├── scripts/
+│   │   ├── check-backend.mjs
+│   │   └── serve.mjs
+│   ├── src/
+│   │   ├── AccountManager.vue
+│   │   ├── App.vue
+│   │   ├── FeedCollection.vue
+│   │   ├── feeds.ts
+│   │   ├── Field.vue
+│   │   ├── Icon.vue
+│   │   ├── main.ts
+│   │   ├── manage.ts
+│   │   ├── ManagedTemplates.vue
+│   │   ├── ManagementTrace.vue
+│   │   ├── model.ts
+│   │   ├── RecoveryDesk.vue
+│   │   ├── style.css
+│   │   ├── SubscriptionDesk.vue
+│   │   ├── subscriptions.ts
+│   │   ├── TemplateLibrary.vue
+│   │   └── templates.ts
+│   ├── tests/
+│   │   ├── contracts.test.ts
+│   │   ├── feeds.spec.ts
+│   │   ├── interface.spec.ts
+│   │   ├── manage.spec.ts
+│   │   ├── recovery-live.spec.ts
+│   │   ├── recovery.spec.ts
+│   │   ├── rss-live.spec.ts
+│   │   ├── same-origin.spec.ts
+│   │   ├── subscriptions-live.spec.ts
+│   │   └── subscriptions.spec.ts
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── playwright.config.ts
+│   ├── playwright.live.config.ts
+│   ├── README.md
+│   ├── tsconfig.json
+│   └── vite.config.ts
+├── scripts/
+│   ├── bench-local.py
+│   ├── check-mock-recovery.py
+│   ├── full-demo.mjs
+│   ├── full-fixture.mjs
+│   ├── init-docker-db.sh
+│   ├── qa-feed-server.py
+│   ├── start.ps1
+│   └── start.sh
+├── sql/
+│   ├── xxl-job/
+│   │   ├── 01-upstream.sql
+│   │   ├── LICENSE
+│   │   └── README.md
+│   └── schema.sql
+├── .env.example
+├── .gitignore
+├── application-local.yml.example
+├── compose.full.yml
+├── docker-compose.yml
+├── pom.xml
+└── README.md

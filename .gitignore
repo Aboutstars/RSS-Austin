@@ -1,0 +1,41 @@
+# Build and test output
+target/
+node_modules/
+dist/
+test-results/
+playwright-report/
+/frontend/artifacts/
+/docs/**/evidence/
+*.log
+*.pid
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store
+
+# Local deployments, environment files and private credentials
+.env
+.env.*
+*.local.properties
+*.local.yml
+*.local.yaml
+/local/
+*.p12
+*.jks
+*.key
+*.pem
+*.rdb
+*.aof
+
+# Publish templates, not their configured copies
+!.env.example
+!application-local.yml.example
+/application-local.yml
+*.mv.db
+*.trace.db
+
+# JVM attach markers
+.attach_pid*

@@ -1,0 +1,64 @@
+# Loaded ONLY via -f docker-compose.yml -f compose.full.yml.
+# The application runs on the host; all data-plane host ports are loopback-only.
+services:
+  mysql:
+    image: mysql:8.4.5
+  kafka:
+    image: apache/kafka:4.3.2
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: "CLIENT://0.0.0.0:29092,CONTROLLER://127.0.0.1:29093"
+      KAFKA_ADVERTISED_LISTENERS: "CLIENT://127.0.0.1:29092"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,CLIENT:PLAINTEXT"
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: CLIENT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@127.0.0.1:29093"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    ports:
+      - "127.0.0.1:29092:29092"
+    volumes:
+      - rss-full-kafka:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "127.0.0.1:29092", "--list"]
+      interval: 10s
+      timeout: 8s
+      retries: 18
+      start_period: 15s
+  redis-business:
+    image: redis:7.4.2-alpine
+    environment:
+      REDISCLI_AUTH: "${RSS_DELIVERY_REDIS_PASSWORD:?set business Redis password in .env}"
+    command: ["sh","-ec","exec redis-server --appendonly yes --requirepass \"$$REDISCLI_AUTH\""]
+    ports:
+      - "127.0.0.1:16379:6379"
+    volumes:
+      - rss-full-redis-business:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis-trace:
+    image: redis:7.4.2-alpine
+    environment:
+      REDISCLI_AUTH: "${RSS_TRACE_REDIS_PASSWORD:?set trace Redis password in .env}"
+    command: ["sh","-ec","exec redis-server --appendonly yes --requirepass \"$$REDISCLI_AUTH\""]
+    ports:
+      - "127.0.0.1:16380:6379"
+    volumes:
+      - rss-full-redis-trace:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  rss-full-kafka:
+  rss-full-redis-business:
+  rss-full-redis-trace:

@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}"
+      MYSQL_DATABASE: rss_austin
+      MYSQL_USER: "${RSS_MYSQL_USER:-rss_austin}"
+      MYSQL_PASSWORD: "${RSS_MYSQL_PASSWORD:?set RSS_MYSQL_PASSWORD in .env}"
+      XXL_DB_PASSWORD: "${XXL_DB_PASSWORD:?set XXL_DB_PASSWORD in .env}"
+      XXL_ADMIN_PASSWORD: "${XXL_ADMIN_PASSWORD:?set XXL_ADMIN_PASSWORD in .env}"
+    ports:
+      - "127.0.0.1:${MYSQL_HOST_PORT:-13306}:3306"
+    volumes:
+      - rss-mysql:/var/lib/mysql
+      - ./sql/xxl-job/01-upstream.sql:/rss-init/xxl-job.sql:ro
+      - ./scripts/init-docker-db.sh:/docker-entrypoint-initdb.d/02-rss-austin.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 35
+  xxl-job-admin:
+    image: xuxueli/xxl-job-admin:2.4.1
+    depends_on:
+      mysql:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      TZ: Asia/Shanghai
+      PARAMS: >-
+        --spring.datasource.url=jdbc:mysql://mysql:3306/xxl_job?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+        --spring.datasource.username=xxl_job
+        --spring.datasource.password=${XXL_DB_PASSWORD:?set XXL_DB_PASSWORD in .env}
+        --xxl.job.accessToken=${XXL_ACCESS_TOKEN:?set XXL_ACCESS_TOKEN in .env}
+    ports:
+      - "127.0.0.1:${XXL_ADMIN_HOST_PORT:-18080}:8080"
+volumes:
+  rss-mysql:

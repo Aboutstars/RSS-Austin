@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "messageId": "msg-rss-kafka-0001",
+  "templateId": 1001,
+  "receiver": "demo@example.invalid",
+  "channel": "EMAIL",
+  "messageType": "SUMMARY",
+  "subject": "Kafka 消费位点更新",
+  "body": "你订阅的关键词「Kafka」有新内容。\n本文介绍消费者提交位点与消息重放的关系。",
+  "acceptedAt": 1767225600000
+}
